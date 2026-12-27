@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arka & Laras — Undangan Portal Dimensi</title>
+<meta name="description" content="Undangan pernikahan digital paling aneh: buka portalnya, masuk ke perpustakaan antariksa Arka dan Laras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"></div>
+
+<!-- COVER / PORTAL -->
+<section id="cover">
+  <div class="portal-ring" aria-hidden="true"></div>
+  <div class="portal-ring r2" aria-hidden="true"></div>
+  <div class="portal-ring r3" aria-hidden="true"></div>
+  <p class="cover-kicker">Sebuah undangan dari dimensi sebelah</p>
+  <h1 class="script">Arka <span>&amp;</span> Laras</h1>
+  <p class="cover-date">Sabtu · 14 Februari 2027 · Perpustakaan Antariksa</p>
+  <p class="cover-to">Kepada Yth.<br><strong id="guestName">Tamu Kehormatan</strong></p>
+  <button id="openBtn" class="btn-gold">✦ Buka Portal Undangan ✦</button>
+  <p class="cover-note">Peringatan: sekali masuk, kamu mungkin tidak mau pulang.</p>
+</section>
+
+<main id="content" hidden>
+  <!-- HERO -->
+  <section class="hero reveal">
+    <img class="hero-img" src="assets/hero.webp" alt="Arka dan Laras di perpustakaan antariksa">
+    <div class="hero-shade"></div>
+    <div class="hero-text">
+      <p class="kicker">Bab terakhir dari dua penjelajah waktu</p>
+      <h2 class="script big">Arka &amp; Laras</h2>
+      <p class="hero-sub">Dua orang yang tersesat di rak buku yang sama,<br>akhirnya memutuskan tersesat bersama selamanya.</p>
+      <div class="countdown" id="countdown" aria-label="Hitung mundur">
+        <div><strong id="cd-d">0</strong><span>Hari</span></div>
+        <div><strong id="cd-h">0</strong><span>Jam</span></div>
+        <div><strong id="cd-m">0</strong><span>Menit</span></div>
+        <div><strong id="cd-s">0</strong><span>Detik</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div>
+    <span>✦ ARKA &amp; LARAS ✦ 14.02.2027 ✦ PERPUSTAKAAN ANTARIKSA ✦ DRESS CODE: GALAKSI ✦
+    ARKA &amp; LARAS ✦ 14.02.2027 ✦ PERPUSTAKAAN ANTARIKSA ✦ DRESS CODE: GALAKSI ✦</span>
+  </div></div>
+
+  <!-- MEMPELAI -->
+  <section class="section reveal">
+    <p class="kicker center">01 · Para Penjelajah</p>
+    <h3 class="title">Mempelai</h3>
+    <div class="couple">
+      <article class="person tilt">
+        <div class="avatar groom">A</div>
+        <h4 class="script">Arka Pradana</h4>
+        <p>Penjaga rak astronomi. Percaya cinta itu seperti gravitasi: tidak terlihat, tapi semua benda jatuh karenanya.</p>
+        <small>Putra dari Bapak Pradana &amp; Ibu Sekar</small>
+      </article>
+      <div class="amp script">&amp;</div>
+      <article class="person tilt">
+        <div class="avatar bride">L</div>
+        <h4 class="script">Laras Ayuningtyas</h4>
+        <p>Ilustrator peta bintang. Menggambar konstelasi baru setiap kali Arka tersenyum, katanya itu tugas resmi.</p>
+        <small>Putri dari Bapak Ayuningtyas &amp; Ibu Ratna</small>
+      </article>
+    </div>
+  </section>
+
+  <!-- KISAH -->
+  <section class="section reveal">
+    <p class="kicker center">02 · Arsip Waktu</p>
+    <h3 class="title">Kisah Kami</h3>
+    <div class="timeline">
+      <article><span>2021</span><div><h5>Tabrakan di Rak 7</h5><p>Arka menjatuhkan 14 buku. Laras menangkap 13. Yang satu lagi, kata mereka, masih melayang sampai sekarang.</p></div></article>
+      <article><span>2023</span><div><h5>Kencan di Planetarium</h5><p>Filmnya tentang lubang hitam. Yang mereka ingat cuma satu: tangan yang tidak sengaja bersentuhan, lalu sengaja tidak dilepas.</p></div></article>
+      <article><span>2025</span><div><h5>Lamaran di Bawah Meteor</h5><p>Arka melamar saat hujan meteor. Laras menjawab sebelum meteornya selesai jatuh. Rekor tercepat di keluarga.</p></div></article>
+      <article><span>2027</span><div><h5>Portal Dibuka</h5><p>Dan sekarang giliranmu masuk. Satu hari, satu portal, dua manusia yang akhirnya pulang ke orang yang sama.</p></div></article>
+    </div>
+  </section>
+
+  <!-- ACARA -->
+  <section class="section reveal">
+    <p class="kicker center">03 · Koordinat</p>
+    <h3 class="title">Waktu &amp; Tempat</h3>
+    <div class="events">
+      <article class="event tilt">
+        <p class="event-tag">Akad Nikah</p>
+        <h4>Sabtu, 14 Februari 2027</h4>
+        <p class="event-time">08.00 – 10.00 WIB</p>
+        <p>Gedung Perpustakaan Antariksa<br>Jl. Bintang Jatuh No. 7, Bandung</p>
+        <a class="btn-line" target="_blank" rel="noopener" href="https://maps.google.com/?q=Bandung">Buka Peta ↗</a>
+      </article>
+      <article class="event tilt gold">
+        <p class="event-tag">Resepsi Galaksi</p>
+        <h4>Sabtu, 14 Februari 2027</h4>
+        <p class="event-time">11.00 – 14.00 WIB</p>
+        <p>Taman Bulan Purnama<br>Jl. Bintang Jatuh No. 9, Bandung</p>
+        <a class="btn-line" target="_blank" rel="noopener" href="https://maps.google.com/?q=Bandung">Buka Peta ↗</a>
+      </article>
+    </div>
+    <p class="dress">Dress code: <strong>Galaksi Elegan</strong> — navy, emas, atau warna nebula favoritmu.</p>
+  </section>
+
+  <!-- GALERI -->
+  <section class="section reveal">
+    <p class="kicker center">04 · Bukti Visual</p>
+    <h3 class="title">Galeri Dimensi</h3>
+    <div class="gallery">
+      <button class="g-item tall" data-src="assets/hero.webp"><img src="assets/hero.webp" alt="Portal perpustakaan antariksa"><span>Portal Pertama</span></button>
+      <button class="g-item" data-src="assets/garden.webp"><img src="assets/garden.webp" alt="Taman bulan"><span>Taman Bulan</span></button>
+      <button class="g-item" data-src="assets/rings.webp"><img src="assets/rings.webp" alt="Cincin di atas buku kuno"><span>Bab Cincin</span></button>
+    </div>
+  </section>
+
+  <!-- AMPLOP -->
+  <section class="section reveal">
+    <p class="kicker center">05 · Kiriman Antar Dimensi</p>
+    <h3 class="title">Amplop Digital</h3>
+    <p class="lead">Doa restumu yang utama. Kalau ingin mengirim tanda kasih, portal transfernya di sini.</p>
+    <div class="events">
+      <article class="event">
+        <p class="event-tag">BCA</p>
+        <h4 id="rek1">1234 5678 90</h4>
+        <p>a.n. Arka Pradana</p>
+        <button class="btn-line copy" data-copy="1234567890">Salin Nomor</button>
+      </article>
+      <article class="event">
+        <p class="event-tag">DANA</p>
+        <h4 id="rek2">0812 3456 7890</h4>
+        <p>a.n. Laras Ayuningtyas</p>
+        <button class="btn-line copy" data-copy="081234567890">Salin Nomor</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- RSVP + BUKU TAMU -->
+  <section class="section reveal">
+    <p class="kicker center">06 · Konfirmasi Kehadiran</p>
+    <h3 class="title">RSVP &amp; Buku Tamu</h3>
+    <form id="rsvpForm" class="rsvp">
+      <label>Namamu<input required name="nama" placeholder="Nama lengkap" autocomplete="name"></label>
+      <label>Kehadiran
+        <select name="hadir">
+          <option value="Hadir">Hadir, masuk portal!</option>
+          <option value="Ragu">Masih ragu-ragu</option>
+          <option value="Tidak hadir">Tidak bisa hadir</option>
+        </select>
+      </label>
+      <label>Jumlah tamu<input type="number" name="jumlah" min="1" max="5" value="1"></label>
+      <label class="wide">Ucapan &amp; doa<textarea name="ucapan" rows="3" placeholder="Tulis ucapan paling aneh dan tulusmu…"></textarea></label>
+      <button class="btn-gold wide" type="submit">Kirim ke Dimensi Sebelah ✦</button>
+    </form>
+    <div id="guestbook" class="guestbook"></div>
+  </section>
+
+  <footer class="footer reveal">
+    <p class="script big">Arka &amp; Laras</p>
+    <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+    <small>Dibuat dengan gravitasi, debu bintang, dan sedikit keanehan · 2027</small>
+  </footer>
+</main>
+
+<button id="musicBtn" class="music" aria-label="Putar musik" hidden>♪</button>
+<div id="lightbox" hidden><button id="lbClose" aria-label="Tutup">×</button><img id="lbImg" alt="Foto galeri"></div>
+<div id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
