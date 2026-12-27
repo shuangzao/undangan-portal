@@ -1,339 +1,263 @@
-// Undangan Arka & Laras — ivory / champagne / cokelat
+// Undangan Arka & Laras — Korean soft pastel
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
-let revealObserver;
+const params = new URLSearchParams(location.search);
+const STATIC = params.has('static');
+let revealStarted = false;
 
-if (window.lucide) lucide.createIcons();
-document.addEventListener("DOMContentLoaded", () => window.lucide && lucide.createIcons());
+/* guest name */
+const guest = params.get('to');
+if (guest) $('#guestName').textContent = guest.slice(0, 60);
 
-/* ── nama tamu ?to= ── */
-if (new URLSearchParams(location.search).has("static")) document.documentElement.classList.add("static");
-const guest = new URLSearchParams(location.search).get("to");
-if (guest && guest.trim()) $("#guestName").textContent = guest.trim().slice(0, 60);
+/* icons (CDN may be absent in sandbox; layout must hold without) */
+function icons(){ if (window.lucide) lucide.createIcons(); }
+document.addEventListener('DOMContentLoaded', icons);
+window.addEventListener('load', icons);
 
-/* ── cover: pintu terbuka ── */
-if (document.documentElement.classList.contains("static")) {
-  $("#cover").classList.add("gone");
-  $("#main").removeAttribute("aria-hidden");
-  observeReveals();
-  if (location.hash) {
-    const t = document.querySelector(location.hash);
-    if (t) setTimeout(() => window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY, behavior: "instant" }), 400);
-  }
-} else {
-  document.documentElement.classList.add("locked");
-}
-let opened = false;
-$("#openBtn").addEventListener("click", () => {
-  if (opened) return;
-  opened = true;
-  const cover = $("#cover");
-  cover.classList.add("open");
-  $("#main").removeAttribute("aria-hidden");
-  startMusic();
-  setTimeout(() => {
-    cover.classList.add("gone");
-    document.documentElement.classList.remove("locked");
-    window.scrollTo(0, 0);
-    observeReveals();
-  }, 1200);
-});
-
-/* ── scroll reveal ── */
-function observeReveals() {
-  if (revealObserver) return;
-  revealObserver = new IntersectionObserver(
-    (entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("in"); revealObserver.unobserve(e.target); }
-    }),
-    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
-  );
-  $$(".reveal").forEach((el) => revealObserver.observe(el));
+/* toast */
+let toastTimer;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-/* ── countdown ── */
-const target = new Date("2027-02-14T08:00:00+07:00").getTime();
-const pad = (n) => String(n).padStart(2, "0");
-function tickCountdown() {
+/* ---------- cover open ---------- */
+document.body.classList.add('locked');
+function openInvitation(withMusic = true){
+  $('#cover').classList.add('open');
+  $('#main').removeAttribute('aria-hidden');
+  document.body.classList.remove('locked');
+  const mb = $('#musicBtn'); mb.hidden = false;
+  startReveal();
+  if (withMusic) startMusic();
+}
+$('#openBtn').addEventListener('click', () => openInvitation(true));
+if (STATIC){ document.body.classList.add('static'); openInvitation(false); $('#musicBtn').hidden = true; }
+
+/* ---------- reveal on scroll ---------- */
+function startReveal(){
+  if (revealStarted) return; revealStarted = true;
+  if (STATIC){ $$('.reveal').forEach(el => el.classList.add('in')); return; }
+  const io = new IntersectionObserver((es) => {
+    es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
+}
+
+/* ---------- countdown ---------- */
+const target = new Date('2027-02-14T08:00:00+07:00').getTime();
+const pad = (n) => String(n).padStart(2, '0');
+function tick(){
   let diff = Math.max(0, target - Date.now());
   const d = Math.floor(diff / 864e5); diff -= d * 864e5;
-  const h = Math.floor(diff / 36e5); diff -= h * 36e5;
-  const m = Math.floor(diff / 6e4); diff -= m * 6e4;
+  const h = Math.floor(diff / 36e5);  diff -= h * 36e5;
+  const m = Math.floor(diff / 6e4);   diff -= m * 6e4;
   const s = Math.floor(diff / 1e3);
-  $("#cdD").textContent = pad(d); $("#cdH").textContent = pad(h);
-  $("#cdM").textContent = pad(m); $("#cdS").textContent = pad(s);
+  $('#cdD').textContent = pad(d); $('#cdH').textContent = pad(h);
+  $('#cdM').textContent = pad(m); $('#cdS').textContent = pad(s);
 }
-tickCountdown();
-setInterval(tickCountdown, 1000);
+tick(); setInterval(tick, 1000);
 
-/* ── parallax berlapis ── */
-const parallaxEls = $$(".parallax");
-let ticking = false;
-function parallax() {
-  const vh = innerHeight;
-  for (const el of parallaxEls) {
-    const r = el.parentElement.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > vh) continue;
-    const progress = (r.top + r.height / 2 - vh / 2) / vh;
-    el.style.transform = `translateY(${(-progress * 90 * parseFloat(el.dataset.speed || 0.1) * 4).toFixed(1)}px)`;
-  }
-  ticking = false;
-}
-addEventListener("scroll", () => {
-  if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
-}, { passive: true });
-parallax();
-
-/* ── tilt 3D mengikuti sentuh / mouse ── */
-const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
-for (const el of $$("[data-tilt]")) {
-  let raf = null;
-  const apply = (clientX, clientY) => {
+/* ---------- gentle tilt (max 6deg) ---------- */
+const fine = matchMedia('(pointer:fine)').matches;
+$$('[data-tilt]').forEach(el => {
+  el.style.transition = 'transform .45s cubic-bezier(.22,1,.36,1)';
+  const move = (cx, cy) => {
     const r = el.getBoundingClientRect();
-    const x = (clientX - r.left) / r.width;
-    const y = (clientY - r.top) / r.height;
-    el.style.setProperty("--mx", `${x * 100}%`);
-    el.style.setProperty("--my", `${y * 100}%`);
-    const max = 9;
-    el.style.transform =
-      `perspective(900px) rotateX(${((0.5 - y) * max).toFixed(2)}deg) rotateY(${((x - 0.5) * max).toFixed(2)}deg) translateY(-4px)`;
+    const x = (cx - r.left) / r.width - .5, y = (cy - r.top) / r.height - .5;
+    el.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
   };
-  const reset = () => {
-    el.classList.remove("touching");
-    el.style.transition = "transform .7s cubic-bezier(.22,1,.36,1)";
-    el.style.transform = "";
-    setTimeout(() => (el.style.transition = ""), 720);
-  };
-  if (fine) {
-    el.addEventListener("pointermove", (e) => {
-      el.style.transition = "transform .12s ease-out";
-      if (raf) cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => apply(e.clientX, e.clientY));
-    });
-    el.addEventListener("pointerleave", reset);
+  const reset = () => { el.style.transform = ''; };
+  if (fine){
+    el.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+    el.addEventListener('mouseleave', reset);
   } else {
-    el.addEventListener("touchstart", (e) => {
-      el.classList.add("touching");
-      el.style.transition = "transform .18s ease-out";
-      apply(e.touches[0].clientX, e.touches[0].clientY);
+    el.addEventListener('touchmove', e => {
+      const t = e.touches[0]; move(t.clientX, t.clientY);
     }, { passive: true });
-    el.addEventListener("touchmove", (e) => {
-      if (raf) cancelAnimationFrame(raf);
-      const t = e.touches[0];
-      raf = requestAnimationFrame(() => apply(t.clientX, t.clientY));
-    }, { passive: true });
-    el.addEventListener("touchend", reset, { passive: true });
-    el.addEventListener("touchcancel", reset, { passive: true });
+    el.addEventListener('touchend', reset);
   }
-}
+});
 
-/* ── partikel emas melayang ── */
-(() => {
-  const canvas = $("#dust");
-  const ctx = canvas.getContext("2d");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ---------- soft parallax ---------- */
+const parallaxEls = $$('.parallax');
+let ticking = false;
+function onScroll(){
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => {
+    const vh = innerHeight;
+    parallaxEls.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = (r.top + r.height / 2 - vh / 2) / vh;      // -0.5..0.5
+      img.style.transform = `translateY(${p * -26}px)`;
+    });
+    ticking = false;
+  });
+}
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ---------- falling petals (few, slow) ---------- */
+(function petals(){
+  if (STATIC || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = $('#petals'), ctx = cv.getContext('2d');
   let W, H, parts = [];
-  function resize() {
-    W = canvas.width = innerWidth;
-    H = canvas.height = innerHeight;
-    const count = Math.min(46, Math.floor(W / 26));
-    parts = Array.from({ length: count }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      r: 0.8 + Math.random() * 2.1,
-      vy: -(0.12 + Math.random() * 0.35),
-      sway: Math.random() * Math.PI * 2,
-      swaySpeed: 0.004 + Math.random() * 0.01,
-      alpha: 0.25 + Math.random() * 0.55,
-    }));
+  const COLORS = ['rgba(239,185,176,', 'rgba(246,217,212,', 'rgba(220,229,216,'];
+  function resize(){
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
   }
-  resize();
-  addEventListener("resize", resize);
-  if (reduced) return;
-  (function draw() {
+  resize(); addEventListener('resize', resize);
+  const N = Math.min(16, Math.floor(innerWidth / 26));
+  for (let i = 0; i < N; i++) parts.push(spawn(true));
+  function spawn(anywhere){
+    return {
+      x: Math.random() * innerWidth,
+      y: anywhere ? Math.random() * innerHeight : -20,
+      r: 4 + Math.random() * 5,
+      vy: .25 + Math.random() * .4,
+      sway: Math.random() * Math.PI * 2,
+      swaySpeed: .004 + Math.random() * .006,
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - .5) * .008,
+      c: COLORS[i0()] + (0.35 + Math.random() * .35) + ')'
+    };
+    function i0(){ return Math.floor(Math.random() * COLORS.length); }
+  }
+  (function loop(){
     ctx.clearRect(0, 0, W, H);
-    for (const p of parts) {
-      p.y += p.vy;
-      p.sway += p.swaySpeed;
-      p.x += Math.sin(p.sway) * 0.35;
-      if (p.y < -6) { p.y = H + 6; p.x = Math.random() * W; }
-      const tw = 0.65 + Math.sin(p.sway * 3) * 0.35;
+    parts.forEach((p, i) => {
+      p.y += p.vy; p.sway += p.swaySpeed; p.rot += p.vr;
+      p.x += Math.sin(p.sway) * .45;
+      if (p.y > H + 24) parts[i] = spawn(false);
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.c;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(185,151,91,${(p.alpha * tw).toFixed(3)})`;
-      ctx.shadowColor = "rgba(231,211,172,.9)";
-      ctx.shadowBlur = 7;
-      ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-    requestAnimationFrame(draw);
+      ctx.ellipse(0, 0, p.r, p.r * .62, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.restore();
+    });
+    requestAnimationFrame(loop);
   })();
 })();
 
-/* ── musik piano lembut (WebAudio) ── */
-let audioCtx = null, musicTimer = null, musicOn = false, noteIdx = 0;
-// Arpeggio lembut C mayor: C E G B | A C E G | F A C E | G B D G
-const melody = [261.63, 329.63, 392.0, 493.88, 220.0, 261.63, 329.63, 392.0,
-                174.61, 220.0, 261.63, 329.63, 196.0, 246.94, 293.66, 392.0];
-function playNote(freq) {
+/* ---------- piano music (WebAudio synth) ---------- */
+let audioCtx = null, musicTimer = null, musicOn = false;
+const NOTES = [523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33,
+               523.25, 493.88, 587.33, 659.25, 587.33, 523.25, 440.00, 493.88];
+let noteIdx = 0;
+function playNote(freq){
   const t = audioCtx.currentTime;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = "sine";
-  osc.frequency.value = freq;
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.type = 'sine'; osc.frequency.value = freq;
+  const osc2 = audioCtx.createOscillator(), gain2 = audioCtx.createGain();
+  osc2.type = 'triangle'; osc2.frequency.value = freq * 2;
   gain.gain.setValueAtTime(0, t);
-  gain.gain.linearRampToValueAtTime(0.14, t + 0.03);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + 2.4);
-  const osc2 = audioCtx.createOscillator();
-  const gain2 = audioCtx.createGain();
-  osc2.type = "triangle";
-  osc2.frequency.value = freq * 2;
+  gain.gain.linearRampToValueAtTime(.14, t + .03);
+  gain.gain.exponentialRampToValueAtTime(.0001, t + 1.9);
   gain2.gain.setValueAtTime(0, t);
-  gain2.gain.linearRampToValueAtTime(0.035, t + 0.02);
-  gain2.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+  gain2.gain.linearRampToValueAtTime(.035, t + .03);
+  gain2.gain.exponentialRampToValueAtTime(.0001, t + 1.1);
   osc.connect(gain).connect(audioCtx.destination);
   osc2.connect(gain2).connect(audioCtx.destination);
-  osc.start(t); osc.stop(t + 2.5);
-  osc2.start(t); osc2.stop(t + 1.5);
+  osc.start(t); osc.stop(t + 2); osc2.start(t); osc2.stop(t + 1.2);
 }
-function startMusic() {
-  const btn = $("#musicBtn");
-  btn.hidden = false;
+function startMusic(){
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === "suspended") audioCtx.resume();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
   if (musicOn) return;
   musicOn = true;
-  btn.classList.add("playing");
-  playNote(melody[noteIdx++ % melody.length]);
-  musicTimer = setInterval(() => playNote(melody[noteIdx++ % melody.length]), 1150);
+  $('#musicBtn').classList.add('playing');
+  playNote(NOTES[noteIdx++ % NOTES.length]);
+  musicTimer = setInterval(() => playNote(NOTES[noteIdx++ % NOTES.length]), 1150);
 }
-function stopMusic() {
+function stopMusic(){
   musicOn = false;
+  $('#musicBtn').classList.remove('playing');
   clearInterval(musicTimer);
-  $("#musicBtn").classList.remove("playing");
 }
-$("#musicBtn").addEventListener("click", () => (musicOn ? stopMusic() : startMusic()));
+$('#musicBtn').addEventListener('click', () => musicOn ? stopMusic() : startMusic());
 
-/* ── toast ── */
-let toastTimer;
-function toast(msg) {
-  const el = $("#toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
-}
+/* ---------- copy account ---------- */
+$$('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
+  const text = btn.dataset.copy;
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  toast(btn.dataset.label + ' tersalin');
+}));
 
-/* ── salin nomor amplop ── */
-for (const btn of $$(".copy-btn")) {
-  btn.addEventListener("click", async () => {
-    const num = btn.dataset.copy;
-    try {
-      await navigator.clipboard.writeText(num);
-      toast(`${btn.dataset.label} tersalin: ${num}`);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = num; document.body.appendChild(ta);
-      ta.select(); document.execCommand("copy"); ta.remove();
-      toast(`${btn.dataset.label} tersalin: ${num}`);
-    }
-  });
-}
+/* ---------- gallery lightbox ---------- */
+const lb = $('#lightbox'), lbImg = $('#lbImg');
+$$('.g-item').forEach(item => item.addEventListener('click', () => {
+  lbImg.src = item.dataset.full; lb.hidden = false;
+  document.body.classList.add('locked');
+}));
+function closeLb(){ lb.hidden = true; document.body.classList.remove('locked'); }
+$('#lbClose').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
 
-/* ── galeri lightbox ── */
-const lightbox = $("#lightbox");
-for (const item of $$(".g-item")) {
-  item.addEventListener("click", () => {
-    $("#lbImg").src = item.dataset.full;
-    lightbox.hidden = false;
-    document.documentElement.classList.add("locked");
-  });
-}
-function closeLightbox() {
-  lightbox.hidden = true;
-  document.documentElement.classList.remove("locked");
-}
-$("#lbClose").addEventListener("click", closeLightbox);
-lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-addEventListener("keydown", (e) => { if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
-
-/* ── RSVP + buku tamu ── */
-const KEY = "undangan-arka-laras-guestbook";
-const seeds = [
-  { name: "Rani & Dimas", status: "Hadir", guests: 2,
-    wish: "Barakallahu lakuma! Akhirnya bab terpenting dimulai. Sampai jumpa di Bandung!",
-    time: Date.now() - 864e5 * 2 },
-  { name: "Keluarga Besar Widodo", status: "Hadir", guests: 4,
-    wish: "Selamat untuk Arka dan Laras. Semoga menjadi keluarga sakinah, mawaddah, warahmah.",
-    time: Date.now() - 864e5 },
+/* ---------- RSVP + guestbook ---------- */
+const KEY = 'undangan-portal-guestbook';
+const seed = [
+  { name: 'Rani & Dimas', status: 'Hadir', count: 2,
+    wish: 'Barakallah! Semoga lancar sampai hari H, langgeng dunia akhirat yaa.' },
+  { name: 'Keluarga Besar Pradana', status: 'Hadir', count: 4,
+    wish: 'Selamat untuk Arka dan Laras. Kami sekeluarga insyaAllah hadir.' }
 ];
-function loadWishes() {
+function loadWishes(){
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) return JSON.parse(raw);
   } catch {}
-  localStorage.setItem(KEY, JSON.stringify(seeds));
-  return [...seeds];
+  return [...seed];
 }
-function saveWishes(list) {
-  try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {}
-}
-function timeAgo(ts) {
-  const s = Math.floor((Date.now() - ts) / 1000);
-  if (s < 60) return "baru saja";
-  if (s < 3600) return `${Math.floor(s / 60)} menit lalu`;
-  if (s < 86400) return `${Math.floor(s / 3600)} jam lalu`;
-  return `${Math.floor(s / 86400)} hari lalu`;
-}
-function escapeHtml(str) {
-  return str.replace(/[&<>"']/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-function renderWishes() {
-  const list = loadWishes();
-  $("#wishCount").textContent = list.length;
-  $("#wishList").innerHTML = list.map((w) => `
+let wishes = loadWishes();
+function renderWishes(){
+  $('#wishCount').textContent = wishes.length;
+  $('#wishList').innerHTML = wishes.map(w => `
     <li>
-      <div class="wish-head">
-        <strong>${escapeHtml(w.name)}</strong>
-        <span class="wish-tag">${escapeHtml(w.status)} · ${w.guests} tamu</span>
-        <span class="wish-time">${timeAgo(w.time)}</span>
-      </div>
-      ${w.wish ? `<p>${escapeHtml(w.wish)}</p>` : ""}
-    </li>`).join("");
+      <div class="w-head"><span class="w-name">${escapeHtml(w.name)}</span>
+      <span class="w-tag">${escapeHtml(w.status)} · ${w.count} tamu</span></div>
+      ${w.wish ? `<p class="w-text">${escapeHtml(w.wish)}</p>` : ''}
+    </li>`).join('');
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c =>
+    ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
 renderWishes();
 
-let rsvpStatus = "Hadir";
-for (const btn of $$(".seg-btn")) {
-  btn.addEventListener("click", () => {
-    $$(".seg-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    rsvpStatus = btn.dataset.val;
-  });
-}
-let guestCount = 1;
-$("#plus").addEventListener("click", () => {
-  guestCount = Math.min(10, guestCount + 1);
-  $("#guestCount").textContent = guestCount;
+let attendance = 'Hadir', guestTotal = 1;
+$$('.seg-btn').forEach(btn => btn.addEventListener('click', () => {
+  $$('.seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  attendance = btn.dataset.val;
+}));
+$('#minus').addEventListener('click', () => {
+  guestTotal = Math.max(1, guestTotal - 1);
+  $('#guestCount').textContent = guestTotal;
 });
-$("#minus").addEventListener("click", () => {
-  guestCount = Math.max(1, guestCount - 1);
-  $("#guestCount").textContent = guestCount;
+$('#plus').addEventListener('click', () => {
+  guestTotal = Math.min(10, guestTotal + 1);
+  $('#guestCount').textContent = guestTotal;
 });
 
-$("#rsvpForm").addEventListener("submit", (e) => {
+$('#rsvpForm').addEventListener('submit', (e) => {
   e.preventDefault();
-  const form = e.currentTarget;
-  const name = form.elements.name.value.trim();
-  const wish = form.elements.wish.value.trim();
-  if (!name) { toast("Isi namamu dulu ya"); return; }
-  const list = loadWishes();
-  list.unshift({ name, status: rsvpStatus, guests: guestCount, wish, time: Date.now() });
-  saveWishes(list);
+  const form = e.target;
+  const name = form.name.value.trim();
+  const wish = form.wish.value.trim();
+  if (!name){ toast('Isi nama dulu ya'); return; }
+  wishes.unshift({ name, status: attendance, count: guestTotal, wish });
+  try { localStorage.setItem(KEY, JSON.stringify(wishes)); } catch {}
   renderWishes();
   form.reset();
-  guestCount = 1;
-  $("#guestCount").textContent = "1";
-  toast(`Terima kasih, ${name}! Konfirmasimu tercatat.`);
-  $(".wishes").scrollIntoView({ behavior: "smooth", block: "start" });
+  attendance = 'Hadir'; guestTotal = 1;
+  $('#guestCount').textContent = '1';
+  $$('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === 'Hadir'));
+  toast('Terima kasih, konfirmasimu tersimpan');
 });

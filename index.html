@@ -7,33 +7,32 @@
 <meta name="description" content="Undangan pernikahan digital Arka & Laras, 14 Februari 2027, Bandung.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
 
-<canvas id="dust" aria-hidden="true"></canvas>
+<canvas id="petals" aria-hidden="true"></canvas>
 
+<!-- ===== COVER ===== -->
 <div id="cover" role="dialog" aria-label="Sampul undangan">
-  <div class="door door-l"></div>
-  <div class="door door-r"></div>
-  <div class="cover-inner">
-    <p class="eyebrow reveal-c">The Wedding Of</p>
-    <div class="cover-arch reveal-c">
+  <div class="cover-card">
+    <p class="eyebrow">The Wedding Of</p>
+    <div class="cover-photo">
       <img src="assets/hero.jpg" alt="Arka dan Laras">
-      <span class="arch-ring" aria-hidden="true"></span>
     </div>
-    <h1 class="cover-names reveal-c">Arka <span class="amp">&amp;</span> Laras</h1>
-    <p class="cover-date reveal-c">Sabtu · 14 . 02 . 2027</p>
-    <div class="cover-guest reveal-c">
+    <h1 class="names">Arka <span class="amp">&amp;</span> Laras</h1>
+    <p class="cover-date">Sabtu, 14 Februari 2027</p>
+    <div class="divider" aria-hidden="true"><span></span><i data-lucide="flower-2"></i><span></span></div>
+    <div class="cover-guest">
       <p>Kepada Yth.<br>Bapak/Ibu/Saudara/i</p>
       <strong id="guestName">Tamu Undangan</strong>
     </div>
-    <button id="openBtn" class="btn-gold reveal-c">
+    <button id="openBtn" class="btn btn-primary">
       <i data-lucide="mail-open"></i> Buka Undangan
     </button>
-    <p class="cover-note reveal-c">Mohon maaf apabila terdapat kesalahan penulisan nama &amp; gelar</p>
+    <p class="cover-note">Mohon maaf apabila terdapat kesalahan<br>penulisan nama &amp; gelar</p>
   </div>
 </div>
 
@@ -42,43 +41,34 @@
 </button>
 
 <main id="main" aria-hidden="true">
+<div class="column">
 
-  <section class="hero">
-    <div class="hero-photo parallax" data-speed="0.12">
-      <img src="assets/hero.jpg" alt="Arka dan Laras">
-    </div>
-    <div class="hero-shade"></div>
-    <div class="hero-text">
-      <p class="eyebrow light reveal">The Wedding Of</p>
-      <h2 class="hero-names reveal">Arka <span class="amp">&amp;</span> Laras</h2>
-      <p class="hero-date reveal">Sabtu, 14 Februari 2027 · Bandung</p>
-      <div class="countdown reveal" id="countdown" aria-label="Hitung mundur">
-        <div><strong id="cdD">00</strong><span>Hari</span></div>
-        <div><strong id="cdH">00</strong><span>Jam</span></div>
-        <div><strong id="cdM">00</strong><span>Menit</span></div>
-        <div><strong id="cdS">00</strong><span>Detik</span></div>
+  <!-- ===== HERO ===== -->
+  <section class="section hero">
+    <p class="eyebrow reveal">The Wedding Of</p>
+    <h2 class="names big reveal">Arka <span class="amp">&amp;</span> Laras</h2>
+    <p class="hero-date reveal">Sabtu, 14 Februari 2027 · Bandung</p>
+    <figure class="polaroid reveal" data-tilt>
+      <div class="polaroid-img parallax-wrap">
+        <img class="parallax" data-speed="0.06" src="assets/hero.jpg" alt="Arka dan Laras">
       </div>
-      <a class="btn-ghost reveal" target="_blank" rel="noopener"
-         href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Arka+%26+Laras&dates=20270214T010000Z/20270214T060000Z&details=Akad+dan+Resepsi+Arka+%26+Laras&location=Bandung">
-        <i data-lucide="calendar-plus"></i> Simpan Tanggal
-      </a>
+      <figcaption class="script">our beginning</figcaption>
+    </figure>
+    <div class="countdown reveal" id="countdown" aria-label="Hitung mundur">
+      <div class="cd-cell"><strong id="cdD">00</strong><span>Hari</span></div>
+      <div class="cd-cell"><strong id="cdH">00</strong><span>Jam</span></div>
+      <div class="cd-cell"><strong id="cdM">00</strong><span>Menit</span></div>
+      <div class="cd-cell"><strong id="cdS">00</strong><span>Detik</span></div>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><i data-lucide="chevrons-down"></i></div>
+    <a class="btn btn-soft reveal" target="_blank" rel="noopener"
+       href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Arka+%26+Laras&dates=20270214T010000Z/20270214T060000Z&details=Akad+dan+Resepsi+Arka+%26+Laras&location=Bandung">
+      <i data-lucide="calendar-plus"></i> Simpan Tanggal
+    </a>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Arka &amp; Laras</span><i data-lucide="flower-2"></i>
-      <span>14 . 02 . 2027</span><i data-lucide="flower-2"></i>
-      <span>Bandung</span><i data-lucide="flower-2"></i>
-      <span>Arka &amp; Laras</span><i data-lucide="flower-2"></i>
-      <span>14 . 02 . 2027</span><i data-lucide="flower-2"></i>
-      <span>Bandung</span><i data-lucide="flower-2"></i>
-    </div>
-  </div>
-
-  <section class="section center">
-    <i data-lucide="flower-2" class="orn reveal"></i>
+  <!-- ===== SALAM ===== -->
+  <section class="section">
+    <div class="divider reveal" aria-hidden="true"><span></span><i data-lucide="flower-2"></i><span></span></div>
     <p class="salam reveal">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
     <p class="body reveal">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud
       menyelenggarakan pernikahan putra-putri kami.</p>
@@ -90,17 +80,17 @@
     </blockquote>
   </section>
 
+  <!-- ===== MEMPELAI ===== -->
   <section class="section tint" id="mempelai">
     <p class="eyebrow reveal">Mempelai</p>
     <h3 class="title reveal">Dua Hati, <em>Satu Tujuan</em></h3>
 
     <article class="person reveal">
-      <div class="tilt arch" data-tilt>
-        <img src="assets/garden.jpg" alt="Arka Pradana">
-        <span class="shine" aria-hidden="true"></span>
-      </div>
-      <p class="script">Arka Pradana</p>
-      <p class="degree">S.T.</p>
+      <figure class="polaroid small" data-tilt>
+        <div class="polaroid-img"><img src="assets/garden.jpg" alt="Arka Pradana"></div>
+        <figcaption class="script">the groom</figcaption>
+      </figure>
+      <h4 class="person-name">Arka Pradana <span>S.T.</span></h4>
       <p class="body">Putra pertama dari<br>Bapak H. Bambang Pradana<br>&amp; Ibu Hj. Ratna Pradana</p>
       <a class="ig" href="https://instagram.com" target="_blank" rel="noopener">
         <i data-lucide="instagram"></i> @arka.pradana
@@ -110,12 +100,11 @@
     <div class="amp-big reveal" aria-hidden="true">&amp;</div>
 
     <article class="person reveal">
-      <div class="tilt arch" data-tilt>
-        <img src="assets/rings.jpg" alt="Laras Ayu Ningrum">
-        <span class="shine" aria-hidden="true"></span>
-      </div>
-      <p class="script">Laras Ayu Ningrum</p>
-      <p class="degree">S.Pd.</p>
+      <figure class="polaroid small" data-tilt>
+        <div class="polaroid-img"><img src="assets/rings.jpg" alt="Laras Ayu Ningrum"></div>
+        <figcaption class="script">the bride</figcaption>
+      </figure>
+      <h4 class="person-name">Laras Ayu Ningrum <span>S.Pd.</span></h4>
       <p class="body">Putri kedua dari<br>Bapak H. Slamet Widodo<br>&amp; Ibu Hj. Sri Wahyuni</p>
       <a class="ig" href="https://instagram.com" target="_blank" rel="noopener">
         <i data-lucide="instagram"></i> @laras.ayu
@@ -123,151 +112,154 @@
     </article>
   </section>
 
+  <!-- ===== KISAH ===== -->
   <section class="section">
     <p class="eyebrow reveal">Kisah Kami</p>
     <h3 class="title reveal">Perjalanan <em>Cinta</em></h3>
     <div class="timeline">
       <div class="t-item reveal">
         <span class="t-year">2021</span>
-        <div><h4>Pertama Bertemu</h4>
+        <div class="t-body"><h4>Pertama Bertemu</h4>
         <p>Di sebuah toko buku kecil di Bandung, kami berebut satu-satunya eksemplar
            novel yang sama. Arka mengalah — Laras berjanji meminjamkannya setelah selesai.</p></div>
       </div>
       <div class="t-item reveal">
         <span class="t-year">2023</span>
-        <div><h4>Jatuh Cinta</h4>
+        <div class="t-body"><h4>Jatuh Cinta</h4>
         <p>Dua tahun bertukar buku dan cerita, kami sadar yang kami cari bukan lagi
            halaman berikutnya, melainkan orang yang sama di setiap bab kehidupan.</p></div>
       </div>
       <div class="t-item reveal">
         <span class="t-year">2025</span>
-        <div><h4>Lamaran</h4>
+        <div class="t-body"><h4>Lamaran</h4>
         <p>Di taman bunga saat matahari terbenam, Arka berlutut dengan cincin sederhana.
            Laras menangis, lalu berkata: iya.</p></div>
       </div>
       <div class="t-item reveal">
         <span class="t-year">2027</span>
-        <div><h4>Menikah</h4>
+        <div class="t-body"><h4>Menikah</h4>
         <p>Kini kami membuka bab terpenting: menjadi suami istri. Kehadiranmu akan
            membuat halaman ini sempurna.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="section dark" id="acara">
-    <p class="eyebrow light reveal">Save The Date</p>
-    <h3 class="title light reveal">Waktu &amp; <em>Tempat</em></h3>
+  <!-- ===== ACARA ===== -->
+  <section class="section tint" id="acara">
+    <p class="eyebrow reveal">Save The Date</p>
+    <h3 class="title reveal">Waktu &amp; <em>Tempat</em></h3>
 
-    <div class="event-grid">
-      <article class="event-card tilt reveal" data-tilt>
-        <i data-lucide="moon-star" class="event-icon"></i>
+    <div class="event-list">
+      <article class="card event-card reveal">
+        <span class="event-icon"><i data-lucide="moon-star"></i></span>
         <h4>Akad Nikah</h4>
-        <p class="event-day">Sabtu</p>
-        <p class="event-num">14</p>
-        <p class="event-month">Februari 2027</p>
+        <p class="event-date">Sabtu, 14 Februari 2027</p>
         <p class="event-time"><i data-lucide="clock"></i> 08.00 – 10.00 WIB</p>
-        <p class="event-place">Gedung Sate Convention Hall<br>Jl. Diponegoro No. 22, Bandung</p>
-        <a class="btn-gold small" target="_blank" rel="noopener"
+        <div class="card-line" aria-hidden="true"></div>
+        <p class="event-place"><strong>Gedung Sate Convention Hall</strong><br>
+          Jl. Diponegoro No. 22, Bandung</p>
+        <a class="btn btn-primary small" target="_blank" rel="noopener"
            href="https://www.google.com/maps/search/?api=1&query=Gedung+Sate+Bandung">
           <i data-lucide="map-pin"></i> Lihat Lokasi
         </a>
       </article>
 
-      <article class="event-card tilt reveal" data-tilt>
-        <i data-lucide="sparkles" class="event-icon"></i>
+      <article class="card event-card reveal">
+        <span class="event-icon"><i data-lucide="sparkles"></i></span>
         <h4>Resepsi</h4>
-        <p class="event-day">Sabtu</p>
-        <p class="event-num">14</p>
-        <p class="event-month">Februari 2027</p>
+        <p class="event-date">Sabtu, 14 Februari 2027</p>
         <p class="event-time"><i data-lucide="clock"></i> 11.00 – 13.00 WIB</p>
-        <p class="event-place">Gedung Sate Convention Hall<br>Jl. Diponegoro No. 22, Bandung</p>
-        <a class="btn-gold small" target="_blank" rel="noopener"
+        <div class="card-line" aria-hidden="true"></div>
+        <p class="event-place"><strong>Gedung Sate Convention Hall</strong><br>
+          Jl. Diponegoro No. 22, Bandung</p>
+        <a class="btn btn-primary small" target="_blank" rel="noopener"
            href="https://www.google.com/maps/search/?api=1&query=Gedung+Sate+Bandung">
           <i data-lucide="map-pin"></i> Lihat Lokasi
         </a>
       </article>
     </div>
 
-    <div class="dress reveal">
-      <i data-lucide="shirt"></i>
-      <div>
-        <h4>Dress Code</h4>
-        <p>Nuansa ivory, champagne, dan cokelat — mohon hindari warna putih.</p>
-        <div class="swatches" aria-hidden="true">
-          <span style="--c:#FAF6EF"></span><span style="--c:#E7D3AC"></span>
-          <span style="--c:#B9975B"></span><span style="--c:#6B4F35"></span>
-        </div>
+    <div class="card dress reveal">
+      <span class="event-icon"><i data-lucide="shirt"></i></span>
+      <h4>Dress Code</h4>
+      <p class="body">Nuansa blush, sage, dan krem —<br>mohon hindari warna putih.</p>
+      <div class="swatches" aria-hidden="true">
+        <span style="--c:#F6D9D4"></span><span style="--c:#EFB9B0"></span>
+        <span style="--c:#DCE5D8"></span><span style="--c:#F3E9D7"></span>
       </div>
     </div>
   </section>
 
+  <!-- ===== GALERI ===== -->
   <section class="section">
     <p class="eyebrow reveal">Galeri</p>
     <h3 class="title reveal">Momen <em>Kami</em></h3>
     <div class="gallery">
-      <button class="g-item tall reveal" data-full="assets/hero.jpg">
+      <button class="g-item reveal" data-full="assets/hero.jpg">
         <img src="assets/hero.jpg" alt="Arka dan Laras 1" loading="lazy"></button>
       <button class="g-item reveal" data-full="assets/garden.jpg">
         <img src="assets/garden.jpg" alt="Arka dan Laras 2" loading="lazy"></button>
       <button class="g-item reveal" data-full="assets/rings.jpg">
         <img src="assets/rings.jpg" alt="Cincin Arka dan Laras" loading="lazy"></button>
-      <button class="g-item wide reveal" data-full="assets/garden.jpg">
+      <button class="g-item reveal" data-full="assets/garden.jpg">
         <img src="assets/garden.jpg" alt="Arka dan Laras 3" loading="lazy"></button>
     </div>
     <p class="hint reveal">Ketuk foto untuk memperbesar</p>
   </section>
 
-  <section class="section tint center">
-    <i data-lucide="gift" class="orn reveal"></i>
+  <!-- ===== AMPLOP ===== -->
+  <section class="section tint">
+    <span class="event-icon reveal"><i data-lucide="gift"></i></span>
     <h3 class="title reveal">Amplop <em>Digital</em></h3>
     <p class="body reveal">Doa restumu adalah hadiah terindah. Namun bila berkenan
       memberi tanda kasih, kami sediakan amplop digital berikut.</p>
-    <div class="bank-grid">
-      <article class="bank-card tilt reveal" data-tilt>
+    <div class="event-list">
+      <article class="card bank-card reveal">
         <p class="bank-name">BCA</p>
         <p class="bank-num">1234 5678 90</p>
         <p class="bank-owner">a.n. Arka Pradana</p>
-        <button class="btn-outline copy-btn" data-copy="1234567890" data-label="Nomor BCA">
+        <button class="btn btn-soft small copy-btn" data-copy="1234567890" data-label="Nomor BCA">
           <i data-lucide="copy"></i> Salin Nomor
         </button>
       </article>
-      <article class="bank-card tilt reveal" data-tilt>
+      <article class="card bank-card reveal">
         <p class="bank-name">DANA</p>
         <p class="bank-num">0812 3456 7890</p>
         <p class="bank-owner">a.n. Laras Ayu Ningrum</p>
-        <button class="btn-outline copy-btn" data-copy="081234567890" data-label="Nomor DANA">
+        <button class="btn btn-soft small copy-btn" data-copy="081234567890" data-label="Nomor DANA">
           <i data-lucide="copy"></i> Salin Nomor
         </button>
       </article>
     </div>
   </section>
 
+  <!-- ===== RSVP ===== -->
   <section class="section" id="rsvp">
     <p class="eyebrow reveal">RSVP</p>
     <h3 class="title reveal">Konfirmasi <em>Kehadiran</em></h3>
-    <form id="rsvpForm" class="rsvp reveal">
-      <label>Nama
+    <form id="rsvpForm" class="card rsvp reveal">
+      <label class="field"><span>Nama</span>
         <input name="name" required maxlength="60" placeholder="Nama kamu" autocomplete="name">
       </label>
-      <div class="field">Kehadiran
+      <div class="field"><span>Kehadiran</span>
         <div class="seg" role="radiogroup" aria-label="Kehadiran">
           <button type="button" class="seg-btn active" data-val="Hadir">Hadir</button>
           <button type="button" class="seg-btn" data-val="Berhalangan">Berhalangan</button>
           <button type="button" class="seg-btn" data-val="Masih Ragu">Masih Ragu</button>
         </div>
       </div>
-      <div class="field">Jumlah Tamu
+      <div class="field"><span>Jumlah Tamu</span>
         <div class="stepper">
           <button type="button" id="minus" aria-label="Kurangi"><i data-lucide="minus"></i></button>
           <strong id="guestCount">1</strong>
           <button type="button" id="plus" aria-label="Tambah"><i data-lucide="plus"></i></button>
         </div>
       </div>
-      <label>Ucapan &amp; Doa
+      <label class="field"><span>Ucapan &amp; Doa</span>
         <textarea name="wish" rows="3" maxlength="300"
           placeholder="Tulis ucapan terbaikmu untuk Arka &amp; Laras…"></textarea>
       </label>
-      <button class="btn-gold full" type="submit">
+      <button class="btn btn-primary full" type="submit">
         <i data-lucide="send"></i> Kirim Konfirmasi
       </button>
     </form>
@@ -279,24 +271,27 @@
     </div>
   </section>
 
-  <section class="closing">
-    <div class="closing-photo parallax" data-speed="0.1">
-      <img src="assets/garden.jpg" alt="Arka dan Laras di taman">
-    </div>
-    <div class="hero-shade"></div>
-    <div class="closing-text">
-      <p class="body light reveal">Merupakan suatu kehormatan dan kebahagiaan bagi kami
-        apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
-      <p class="salam light reveal">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
-      <p class="script light reveal">Arka &amp; Laras</p>
-      <p class="closing-fam reveal">Beserta keluarga besar kedua mempelai</p>
-    </div>
+  <!-- ===== PENUTUP ===== -->
+  <section class="section closing">
+    <figure class="polaroid reveal" data-tilt>
+      <div class="polaroid-img parallax-wrap">
+        <img class="parallax" data-speed="0.06" src="assets/garden.jpg" alt="Arka dan Laras di taman">
+      </div>
+      <figcaption class="script">see you there</figcaption>
+    </figure>
+    <p class="body reveal">Merupakan suatu kehormatan dan kebahagiaan bagi kami
+      apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+    <p class="salam reveal">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+    <p class="script big reveal">Arka &amp; Laras</p>
+    <p class="closing-fam reveal">Beserta keluarga besar kedua mempelai</p>
   </section>
 
   <footer>
     <i data-lucide="heart"></i>
     <p>Dibuat dengan cinta · Arka &amp; Laras · 14.02.2027</p>
   </footer>
+
+</div>
 </main>
 
 <div id="lightbox" hidden role="dialog" aria-label="Foto diperbesar">
