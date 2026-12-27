@@ -1,19 +1,14 @@
-# Undangan Arka & Laras
+# Undangan Portal — Arka & Laras
 
-Undangan pernikahan digital gaya Korea pastel lembut: putih hangat #FFFDF9,
-blush pink #F6D9D4/#EFB9B0, sage muda, teks cokelat-abu #5A4A42, satu aksen
-rose dusty #C4837A. Tipografi Cormorant Garamond / Pinyon Script /
-Plus Jakarta Sans.
+Undangan pernikahan digital Korea pastel, full-height per section (100dvh, scroll-snap proximity).
+Stack: React 19 + Vite 6 + TypeScript + Motion 11 + Lucide React.
 
-Sistem layout: satu kolom maks 480px, padding section 72px vertikal /
-24px horizontal, ritme spacing 8/16/24/32/48, radius kartu 20px,
-tombol pill, foto polaroid putih ala Korea. Efek halus: tilt kartu foto
-maks 6 derajat, parallax lembut, kelopak bunga jatuh pelan, reveal fade-up.
+Fitur aneh tapi bagus: segel lilin diketuk dua kali untuk membuka, indikator bab di sisi kanan,
+kisah sebagai chat, polaroid bisa di-drag, galeri carousel 3D geser, amplop kartu terbalik 3D,
+konfetti kelopak saat RSVP, buku tamu sticky notes, jejak kelopak sentuhan, countdown angka
+berguling, visualizer musik, easter egg ketuk nama mempelai 3x.
 
-Fitur: cover nama tamu `?to=Nama+Tamu`, musik piano WebAudio, hero
-countdown + simpan tanggal, salam + ayat, mempelai, kisah timeline,
-acara akad/resepsi + Google Maps, dress code, galeri lightbox,
-amplop digital salin nomor, RSVP + buku tamu (localStorage). Ikon Lucide.
-
-Nama, tanggal, dan nomor rekening adalah contoh fiktif.
-Mode QA screenshot: tambahkan `?static=1`.
+- Nama tamu: `?to=Nama+Tamu`
+- Dev: `npm install && npm run dev`
+- Build: `npm run build` (hasil `dist/`, base `./` — siap GitHub Pages & Vercel)
+- Deploy: branch `gh-pages` berisi hasil build; Pages menyajikan branch itu.
